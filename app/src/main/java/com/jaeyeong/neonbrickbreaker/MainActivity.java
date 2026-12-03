@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
-        webView.setBackgroundColor(Color.parseColor("#070B19"));
+        webView.setBackgroundColor(Color.parseColor("#141B3E"));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

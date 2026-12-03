@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>네온 벽돌깨기 미리보기</title>
+<style>
+html,body{margin:0;background:#0b0d16;color:#8892b0;font-family:system-ui,sans-serif}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+.meta{font-size:12px;letter-spacing:.04em}
+iframe{border:1px solid #2a3350;border-radius:10px;display:block;background:#000}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta" id="meta"></div>
+  <iframe id="f" allow="autoplay"></iframe>
+</div>
+<script>
+var q = new URLSearchParams(location.search);
+var w = parseInt(q.get('w') || '360', 10);
+var h = parseInt(q.get('h') || '640', 10);
+var t = q.get('theme') || '';
+var f = document.getElementById('f');
+f.width = w; f.height = h;
+f.src = '../app/src/main/assets/index.html' + (t ? ('?theme=' + t) : '');
+document.getElementById('meta').textContent = w + 'x' + h + (t ? ' · ' + t : '');
+</script>
+</body>
+</html>
