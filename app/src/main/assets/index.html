@@ -382,7 +382,7 @@ canvas{display:block;width:100%;height:100%;}
       ball: { core: '#FFFFFF', glow: '#FFE066', trail: '#FFD93D' },
       ballFire: { core: '#FFFDF0', glow: '#FFB347', trail: '#FF8A3C' },
       power: { multi: '#5AA9FF', wide: '#7BD96A', fire: '#FFA94D' },
-      particle: 'source-over', vig: 'rgba(4,8,22,.46)', flash: 'rgba(255,90,120,.26)',
+      particle: 'source-over', vig: 'rgba(4,8,22,.26)', flash: 'rgba(255,90,120,.26)',
       bg: { kind: 'block' },
       css: {
         '--page': 'radial-gradient(1200px 760px at 50% -12%, #1B2450 0%, #0A0F26 68%)',
@@ -415,7 +415,7 @@ canvas{display:block;width:100%;height:100%;}
       ball: { core: '#F4FEFF', glow: '#35F0FF', trail: '#35F0FF' },
       ballFire: { core: '#FFF8E0', glow: '#FFC93C', trail: '#FFC93C' },
       power: { multi: '#35F0FF', wide: '#B6FF3C', fire: '#FFC93C' },
-      particle: 'lighter', vig: 'rgba(0,0,0,.42)', flash: 'rgba(255,60,120,.32)',
+      particle: 'lighter', vig: 'rgba(0,0,0,.34)', flash: 'rgba(255,60,120,.32)',
       bg: { kind: 'neon' },
       css: {
         '--page': 'radial-gradient(1200px 760px at 50% -12%, #0F1A3A 0%, #070B19 66%)',
@@ -448,7 +448,7 @@ canvas{display:block;width:100%;height:100%;}
       ball: { core: '#FFFFFF', glow: '#FFD7E3', trail: '#FFB3C7' },
       ballFire: { core: '#FFFDF4', glow: '#FFC98A', trail: '#FFB877' },
       power: { multi: '#7FBCF0', wide: '#8FCF9A', fire: '#F0A24E' },
-      particle: 'source-over', vig: 'rgba(160,120,130,.16)', flash: 'rgba(240,120,150,.22)',
+      particle: 'source-over', vig: 'rgba(160,120,130,.08)', flash: 'rgba(240,120,150,.22)',
       bg: { kind: 'macaron' },
       css: {
         '--page': 'linear-gradient(180deg, #FFFBF7 0%, #FDF0EA 55%, #FBE3DD 100%)',
@@ -481,7 +481,7 @@ canvas{display:block;width:100%;height:100%;}
       ball: { core: '#F6FFFF', glow: '#7CF7D0', trail: '#5FE0FF' },
       ballFire: { core: '#FFFDF0', glow: '#FFD98A', trail: '#FFC46B' },
       power: { multi: '#5FE0FF', wide: '#7CF7D0', fire: '#FFD98A' },
-      particle: 'lighter', vig: 'rgba(0,10,20,.44)', flash: 'rgba(90,220,255,.24)',
+      particle: 'lighter', vig: 'rgba(0,10,20,.26)', flash: 'rgba(90,220,255,.24)',
       bg: { kind: 'ocean' },
       css: {
         '--page': 'linear-gradient(180deg, #072B42 0%, #083B57 55%, #04202F 100%)',
@@ -514,7 +514,7 @@ canvas{display:block;width:100%;height:100%;}
       ball: { core: '#FFFDF4', glow: '#FFC15E', trail: '#FF8A5C' },
       ballFire: { core: '#FFF8DC', glow: '#FFE07A', trail: '#FFC15E' },
       power: { multi: '#6FD6FF', wide: '#FFE07A', fire: '#FF8A5C' },
-      particle: 'lighter', vig: 'rgba(30,0,30,.40)', flash: 'rgba(255,120,140,.30)',
+      particle: 'lighter', vig: 'rgba(30,0,30,.16)', flash: 'rgba(255,120,140,.30)',
       bg: { kind: 'sunset' },
       css: {
         '--page': 'linear-gradient(180deg, #2A0F4A 0%, #5B1F63 42%, #C2456A 76%, #E8794F 100%)',
@@ -829,7 +829,7 @@ canvas{display:block;width:100%;height:100%;}
     S.top = Math.max(S.orient === 'landscape' ? 16 : 24, H * (S.orient === 'landscape' ? 0.052 : 0.068));
 
     var hMax = S.orient === 'landscape' ? H * 0.062 : H * 0.056;
-    var bh = clamp(S.brickW * 0.44, 9, Math.max(10, hMax));
+    var bh = clamp(S.brickW * 0.55, 9, Math.max(10, hMax));
     var room = H * 0.60 - S.top - S.gapY * (rows - 1);
     if (rows > 0 && bh * rows > room) bh = Math.max(8, room / rows);
     var maxBottom = p.y - Math.max(52, H * 0.15);
@@ -1736,15 +1736,17 @@ canvas{display:block;width:100%;height:100%;}
   /* 4) 크리스탈 오션: 유리 결정 */
   function drawCrystalBrick(g, w, h, c, hp) {
     var r = clamp(Math.min(w, h) * 0.3, 3, 9);
-    g.strokeStyle = hexA(c, 0.24);
-    g.lineWidth = 5;
+
+    /* 부드러운 바깥 광 */
+    g.strokeStyle = hexA(c, 0.35);
+    g.lineWidth = 2.5;
     roundRectPath(g, 0, 0, w, h, r);
     g.stroke();
 
     var lg = g.createLinearGradient(0, 0, w, h);
-    lg.addColorStop(0, hexA(lighten(c, 0.55), 0.95));
-    lg.addColorStop(0.45, hexA(c, 0.8));
-    lg.addColorStop(1, hexA(darken(c, 0.25), 0.92));
+    lg.addColorStop(0, lighten(c, 0.45));
+    lg.addColorStop(0.45, c);
+    lg.addColorStop(1, darken(c, 0.22));
     g.fillStyle = lg;
     roundRectPath(g, 0, 0, w, h, r);
     g.fill();
@@ -1752,28 +1754,42 @@ canvas{display:block;width:100%;height:100%;}
     g.save();
     roundRectPath(g, 0, 0, w, h, r);
     g.clip();
-    g.fillStyle = 'rgba(255,255,255,.18)';
+
+    /* 유리 결정면 */
+    g.fillStyle = 'rgba(255,255,255,.26)';
     g.beginPath();
-    g.moveTo(0, h * 0.6);
-    g.lineTo(w * 0.42, -1);
-    g.lineTo(w * 0.56, -1);
-    g.lineTo(w * 0.12, h + 1);
+    g.moveTo(0, h * 0.62);
+    g.lineTo(w * 0.44, -1);
+    g.lineTo(w * 0.58, -1);
+    g.lineTo(w * 0.14, h + 1);
     g.lineTo(0, h + 1);
     g.closePath();
     g.fill();
-    g.fillStyle = 'rgba(255,255,255,.1)';
+    g.fillStyle = 'rgba(255,255,255,.14)';
     g.beginPath();
-    g.moveTo(w * 0.6, -1);
-    g.lineTo(w * 0.72, -1);
-    g.lineTo(w * 0.34, h + 1);
-    g.lineTo(w * 0.22, h + 1);
+    g.moveTo(w * 0.64, -1);
+    g.lineTo(w * 0.74, -1);
+    g.lineTo(w * 0.38, h + 1);
+    g.lineTo(w * 0.26, h + 1);
     g.closePath();
     g.fill();
+
+    /* 상단 유리 반사 */
+    g.fillStyle = 'rgba(255,255,255,.35)';
+    roundRectPath(g, 2, 1.6, w - 4, Math.max(2, h * 0.22), Math.max(1.5, r * 0.6));
+    g.fill();
+
+    /* 아래쪽 깊이감 */
+    var sh = g.createLinearGradient(0, h * 0.6, 0, h);
+    sh.addColorStop(0, 'rgba(0,20,30,0)');
+    sh.addColorStop(1, 'rgba(0,20,30,.30)');
+    g.fillStyle = sh;
+    g.fillRect(0, 0, w, h);
     g.restore();
 
-    g.strokeStyle = 'rgba(255,255,255,.55)';
+    g.strokeStyle = 'rgba(235,253,255,.75)';
     g.lineWidth = 1;
-    roundRectPath(g, 0.8, 0.8, w - 1.6, h - 1.6, Math.max(1, r - 0.5));
+    roundRectPath(g, 0.7, 0.7, w - 1.4, h - 1.4, Math.max(1, r - 0.5));
     g.stroke();
 
     drawCracks(g, w, h, hp, 'rgba(255,255,255,.6)');
