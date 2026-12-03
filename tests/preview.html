@@ -12,18 +12,28 @@ iframe{border:1px solid #2a3350;border-radius:10px;display:block;background:#000
 </head>
 <body>
 <div class="wrap">
-  <div class="meta" id="meta"></div>
-  <iframe id="f" allow="autoplay"></iframe>
+  <div class="meta" id="meta">loading…</div>
+  <iframe id="f"></iframe>
 </div>
 <script>
+/* 같은 출처로 srcdoc에 넣어 실제 크기에서 게임을 확인하는 미리보기.
+   ?w=360&h=640&theme=ocean 처럼 크기와 테마를 고른다. */
 var q = new URLSearchParams(location.search);
-var w = parseInt(q.get('w') || '360', 10);
-var h = parseInt(q.get('h') || '640', 10);
-var t = q.get('theme') || '';
+var W = parseInt(q.get('w') || '360', 10);
+var H = parseInt(q.get('h') || '640', 10);
+var T = q.get('theme') || 'block';
 var f = document.getElementById('f');
-f.width = w; f.height = h;
-f.src = '../app/src/main/assets/index.html' + (t ? ('?theme=' + t) : '');
-document.getElementById('meta').textContent = w + 'x' + h + (t ? ' · ' + t : '');
+var meta = document.getElementById('meta');
+f.width = W; f.height = H;
+meta.textContent = W + 'x' + H + ' · ' + T;
+try { localStorage.setItem('theme', T); } catch (e) {}
+fetch('../app/src/main/assets/index.html', { cache: 'no-store' })
+  .then(function (r) { return r.text(); })
+  .then(function (txt) {
+    if (txt.length < 20000) throw new Error('short body ' + txt.length);
+    f.srcdoc = txt;
+  })
+  .catch(function (e) { meta.textContent = 'load error: ' + e.message; });
 </script>
 </body>
 </html>
